@@ -1,0 +1,5 @@
+uv init to initalize
+uv sync to create virtual env with current 
+uv pip freeze > requirements.txt  to create requirements.txt file from dependencies
+ub add -r requirements.txt to install dependencies in .txt
+ .venv/Scripts/activate to activate venv
