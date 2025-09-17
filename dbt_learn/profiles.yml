@@ -1,0 +1,11 @@
+dbt_learn:
+  outputs:
+    dev:
+      catalog: databricks_tutorial_dev
+      host: dbc-4e4ef6f8-b9ea.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/df0f6316dadbeb6d
+      schema: default
+      threads: 1
+      token: dapi8093881a686556f41645ceee94632d58
+      type: databricks
+  target: dev
