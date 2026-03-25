@@ -1,5 +1,21 @@
-uv init to initalize
+uv init to initalize ( to create virtual env)
 uv sync to create virtual env with current 
 uv pip freeze > requirements.txt  to create requirements.txt file from dependencies
 ub add -r requirements.txt to install dependencies in .txt
  .venv/Scripts/activate to activate venv
+
+
+ databricks token:dapi8093881a686556f41645ceee94632d58 (365 days created on 10-09-2025)
+
+ to create project:
+     dbt init
+     dbt run to run the prject after creating models
+     dbt clean to clean mainly target folder
+
+     we can give schema and materialization in prohect or propertie or block
+     and we can run a specfic models using nodes as 
+         dbt run -- select bronze_date 
+        for multiple
+          dbt run -- select "bronze_date bronze_customer"
+        for specific folder
+           dbt run -- select "models/bronze"
