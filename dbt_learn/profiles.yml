@@ -6,7 +6,7 @@ dbt_learn:
       http_path: /sql/1.0/warehouses/df0f6316dadbeb6d
       schema: default
       threads: 1
-      token: dapi347e1fd010b2b75b4b418763fffde077
+      token: 
       type: databricks
     prod:
       catalog: databricks_tutorial_prod
@@ -14,6 +14,6 @@ dbt_learn:
       http_path: /sql/1.0/warehouses/df0f6316dadbeb6d
       schema: default
       threads: 1
-      token: dapi347e1fd010b2b75b4b418763fffde077
+      token: 
       type: databricks
   target: dev
