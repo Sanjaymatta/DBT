@@ -1,0 +1,1 @@
+{% set var_name="test"%} {{var_name}}
