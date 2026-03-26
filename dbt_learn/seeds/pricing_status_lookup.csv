@@ -1,0 +1,5 @@
+pricing_status,display_name,sort_order,commercial_meaning
+free,Free Sale,1,Transactions where no net revenue was captured.
+full_price,Full Price,2,Transactions sold without any discount applied.
+discounted,Discounted,3,Transactions sold below gross price due to a markdown or offer.
+adjusted,Adjusted,4,Transactions with an unexpected pricing pattern that should be reviewed.

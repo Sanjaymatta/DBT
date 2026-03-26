@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: source_gold_items
+    description: Latest version of each source item, deduplicated on item id and prepared for snapshotting.
+    columns:
+      - name: item_id
+        description: Stable business key for the item.
+        data_tests:
+          - unique
+          - not_null
+      - name: item_updated_at
+        description: Source update timestamp used to detect changes over time.
+        data_tests:
+          - not_null
+
+  - name: gold_sales_kpis
+    description: Executive KPI summary for the current silver sales layer.
+    columns:
+      - name: metric_generated_at
+        description: Timestamp when the KPI snapshot was generated.
+        data_tests:
+          - not_null
+
+  - name: gold_pricing_performance
+    description: Pricing mix mart that combines sales performance with a pricing status reference seed.
+    columns:
+      - name: pricing_status
+        description: Pricing status classification used in reporting.
+        data_tests:
+          - unique
+          - not_null
+      - name: sort_order
+        description: Display order for BI tools and dashboards.
+        data_tests:
+          - not_null
+
+  - name: gold_discount_band_summary
+    description: Discount band performance mart for assessing markdown behavior.
+    columns:
+      - name: discount_band
+        description: Bucketed discount-rate range used for markdown analysis.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: gold_sales_quality_scorecard
+    description: Audit scorecard showing how bronze sales data was filtered and shaped in silver.
+    columns:
+      - name: audit_created_at
+        description: Timestamp when the scorecard snapshot was created.
+        data_tests:
+          - not_null

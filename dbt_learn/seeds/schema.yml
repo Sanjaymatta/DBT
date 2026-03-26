@@ -1,0 +1,20 @@
+version: 2
+
+seeds:
+  - name: pricing_status_lookup
+    description: Reference seed that standardizes pricing status labels used in gold marts.
+    columns:
+      - name: pricing_status
+        description: Canonical pricing status key.
+        data_tests:
+          - unique
+          - not_null
+      - name: display_name
+        description: User-friendly display label for dashboards.
+        data_tests:
+          - not_null
+      - name: sort_order
+        description: Sort order used for stable dashboard presentation.
+        data_tests:
+          - unique
+          - not_null

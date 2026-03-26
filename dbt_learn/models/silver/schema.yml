@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: silver_customer
+    description: Standardized customer dimension passthrough from bronze with silver-layer audit metadata.
+    columns:
+      - name: transformed_at
+        description: Timestamp when the silver model row was created.
+        data_tests:
+          - not_null
+      - name: record_source
+        description: Upstream bronze model used to populate the row.
+        data_tests:
+          - not_null
+
+  - name: silver_date
+    description: Standardized date dimension passthrough from bronze with silver-layer audit metadata.
+    columns:
+      - name: transformed_at
+        description: Timestamp when the silver model row was created.
+        data_tests:
+          - not_null
+      - name: record_source
+        description: Upstream bronze model used to populate the row.
+        data_tests:
+          - not_null
+
+  - name: silver_product
+    description: Standardized product dimension passthrough from bronze with silver-layer audit metadata.
+    columns:
+      - name: transformed_at
+        description: Timestamp when the silver model row was created.
+        data_tests:
+          - not_null
+      - name: record_source
+        description: Upstream bronze model used to populate the row.
+        data_tests:
+          - not_null
+
+  - name: silver_returns
+    description: Standardized returns fact passthrough from bronze with silver-layer audit metadata.
+    columns:
+      - name: transformed_at
+        description: Timestamp when the silver model row was created.
+        data_tests:
+          - not_null
+      - name: record_source
+        description: Upstream bronze model used to populate the row.
+        data_tests:
+          - not_null
+
+  - name: silver_sales
+    description: Cleaned sales fact model built from bronze sales with validated transaction keys and derived pricing metrics.
+    columns:
+      - name: sales_id
+        description: Business key for each sales transaction.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: gross_amount_clean
+        description: Gross sales amount standardized to a two-decimal numeric field.
+        data_tests:
+          - not_null
+          - non_negative
+
+      - name: net_amount_clean
+        description: Net realized sales amount standardized to a two-decimal numeric field.
+        data_tests:
+          - not_null
+          - non_negative
+
+      - name: discount_amount
+        description: Discount value derived as gross amount minus net amount.
+        data_tests:
+          - not_null
+          - non_negative
+
+      - name: pricing_status
+        description: Pricing classification derived from gross and net amount values.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['free', 'full_price', 'discounted', 'adjusted']
+
+      - name: transformed_at
+        description: Timestamp when the silver model row was created.
+        data_tests:
+          - not_null
+
+  - name: silver_store
+    description: Standardized store dimension passthrough from bronze with silver-layer audit metadata.
+    columns:
+      - name: transformed_at
+        description: Timestamp when the silver model row was created.
+        data_tests:
+          - not_null
+      - name: record_source
+        description: Upstream bronze model used to populate the row.
+        data_tests:
+          - not_null
+
+  - name: silver_sales_audit
+    description: Audit summary for silver sales showing row counts, filtered records, and pricing distribution metrics.
+    columns:
+      - name: audit_created_at
+        description: Timestamp when the audit snapshot was created.
+        data_tests:
+          - not_null
