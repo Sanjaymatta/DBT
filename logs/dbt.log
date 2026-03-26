@@ -1,0 +1,15 @@
+[0m14:55:33.675666 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001810D326BC0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001810F5B77C0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001810F5B7250>]}
+
+
+============================== 14:55:33.685290 | 53c45dbe-1af8-4eb5-ae31-12916ea4a4af ==============================
+[0m14:55:33.685290 [info ] [MainThread]: Running with dbt=1.10.11
+[0m14:55:33.686292 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'profiles_dir': 'C:\\Users\\sanja\\.dbt', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'cache_selected_only': 'False', 'target_path': 'None', 'warn_error': 'None', 'invocation_command': 'dbt build --target test', 'log_format': 'default', 'version_check': 'True', 'introspect': 'True', 'debug': 'False', 'log_cache_events': 'False', 'fail_fast': 'False', 'no_print': 'None', 'use_experimental_parser': 'False', 'quiet': 'False', 'empty': 'False', 'printer_width': '80', 'indirect_selection': 'eager', 'log_path': 'logs', 'write_json': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True'}
+[0m14:55:33.688294 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\sanja\OneDrive\Desktop\DBT\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m14:55:33.691293 [debug] [MainThread]: Command `dbt build` failed at 14:55:33.690293 after 0.25 seconds
+[0m14:55:33.692292 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001810D326BC0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001810F5B5BD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001810F5B7250>]}
+[0m14:55:33.693632 [debug] [MainThread]: Flushing usage events
+[0m14:55:35.191146 [debug] [MainThread]: An error was encountered while trying to flush usage events
